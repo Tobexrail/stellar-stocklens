@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stellar StockLens — RWA Premium Radar</title>
+<style>
+:root{--bg:#070b14;--card:#0e1626;--line:#1d2a44;--txt:#e8eefc;--mut:#93a4c4;--acc:#5eead4;--pos:#34d399;--neg:#fb7185;--warn:#fbbf24}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#123 0,transparent 60%),var(--bg);color:var(--txt)}
+.wrap{max-width:1080px;margin:0 auto;padding:32px 20px 64px}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--acc);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.02;margin:16px 0 10px}h1 span{color:var(--acc)}
+.sub{color:var(--mut);font-size:18px;max-width:720px;line-height:1.55}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.pill{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--mut)}.pill b{color:var(--txt)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px}
+.card{background:linear-gradient(180deg,#101b30,var(--card));border:1px solid var(--line);border-radius:18px;padding:20px}
+.card.thin{opacity:.62}.code{font-size:22px;font-weight:800;letter-spacing:.02em}.name{color:var(--mut);font-size:13px;min-height:34px;margin-top:2px}
+.gap{font-size:40px;font-weight:900;margin:12px 0 2px}.gap.pos{color:var(--pos)}.gap.neg{color:var(--neg)}.gap.none{color:var(--warn);font-size:24px}
+.bar{height:8px;background:#16223a;border-radius:99px;overflow:hidden;margin:10px 0 14px}.bar i{display:block;height:100%;border-radius:99px}
+.rows{font-size:13px;color:var(--mut);line-height:1.9}.rows b{color:var(--txt);float:right;font-variant-numeric:tabular-nums}
+.tag{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--acc)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:34px}
+.how .card p{color:var(--mut);line-height:1.6;font-size:14px}h2{margin:38px 0 6px;font-size:26px}
+a{color:var(--acc)}code{color:var(--acc);word-break:break-all;font-size:12px}
+.foot{color:var(--mut);font-size:13px;line-height:1.7;margin-top:36px;border-top:1px solid var(--line);padding-top:18px}
+</style></head><body><div class="wrap">
+<span class="badge">Stellar Hacks · Full Orbit</span>
+<h1>Stellar StockLens<br><span>RWA Premium Radar</span></h1>
+<p class="sub">Tokenized real-world assets trade on Stellar around the clock — but not always at NAV.
+StockLens compares the live DEX price against oracle NAV, ranks the premium / discount gaps,
+and anchors each snapshot in a Soroban contract so the signal is verifiable on-chain.</p>
+<div class="meta" id="meta"><span class="pill">Loading live snapshot…</span></div>
+<div class="grid" id="grid"></div>
+<h2>How it works</h2>
+<div class="how">
+<div class="card"><b>1 · DEX price</b><p>Horizon mainnet order books vs USDC, canonical issuers only — Stellar asset codes are not unique, so lookalike issuers are excluded.</p></div>
+<div class="card"><b>2 · Oracle NAV</b><p>RedStone SEP-40 mainnet oracle, read by simulation. Gap = (DEX − NAV) / NAV. Stale NAV (&gt;30h) and thin books are labelled, never headlined.</p></div>
+<div class="card"><b>3 · Anchored on Soroban</b><p>Tradeable snapshots are recorded in the <b>gap-registry</b> contract on Stellar testnet (<code>record_snapshot / latest / history</code>, threshold <code>gap_alert</code> event, in-contract Reflector SEP-40 read).</p></div>
+</div>
+<div id="contract"></div>
+<p class="foot">Data: Horizon mainnet DEX (read-only) · RedStone SEP-40 NAV <code>CBMGLKUQZVSAIL5CPDDAWSUY7MAKXISHMOZEVLMBUWBMFGHRJSR4WYRF</code> ·
+Reflector testnet <code>CCYOZJCOPG34LLQQ7N24YXBM7LL62R7ONMZ3G6WZAAYPB5OYKOMJRN63</code>. Testnet contract only — no mainnet funds, no trading. Not financial advice.</p>
+</div>
+<script>
+const fmt=(n,d=6)=>n==null?'—':Number(n).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:Math.min(d,4)});
+fetch('data.json').then(r=>r.json()).then(d=>{
+ const rows=[...d.rows].sort((a,b)=>(b.tradeable-a.tradeable)||Math.abs(b.gapPct??-1)-Math.abs(a.gapPct??-1));
+ const trade=rows.filter(r=>r.tradeable);
+ document.getElementById('meta').innerHTML=
+  `<span class="pill">Checked <b>${new Date(d.checkedAt).toLocaleString()}</b></span>
+   <span class="pill"><b>${trade.length}</b> tradeable gaps</span>
+   <span class="pill">Widest <b>${trade[0]?trade[0].code+' '+trade[0].gapPct.toFixed(3)+'%':'—'}</b></span>
+   <span class="pill">NAV = oracle reference value · DEX = on-chain trading price</span>`;
+ const max=Math.max(...trade.map(r=>Math.abs(r.gapPct)),0.01);
+ document.getElementById('grid').innerHTML=rows.map(r=>{
+  const g=r.gapPct, cls=g==null?'none':g>=0?'pos':'neg';
+  const label=g==null?'No tradeable book':(g>=0?'+':'')+g.toFixed(3)+'%';
+  const kind=g==null?'thin / dust bids — labelled, excluded from headline':g>=0?'premium to NAV':'discount to NAV';
+  return `<article class="card ${r.tradeable?'':'thin'}">
+   <div class="code">${r.code} <span class="tag">${r.tradeable?'tradeable':'thin'}</span></div>
+   <div class="name">${r.name}</div>
+   <div class="gap ${cls}">${label}</div><div style="color:var(--mut);font-size:13px">${kind}</div>
+   <div class="bar"><i style="width:${g==null?4:Math.max(6,Math.abs(g)/max*100)}%;background:${g==null?'var(--warn)':g>=0?'var(--pos)':'var(--neg)'}"></i></div>
+   <div class="rows">DEX mid <b>${fmt(r.mid)}</b><br>Oracle NAV <b>${fmt(r.nav)}</b><br>
+   Best bid / ask <b>${fmt(r.bestBid)} / ${fmt(r.bestAsk)}</b><br>
+   Book depth <b>$${Math.round(r.bookUsd||0).toLocaleString()}</b><br>
+   NAV updated <b>${r.navTs?new Date(r.navTs*1000).toLocaleString():'—'}</b></div></article>`}).join('');
+ if(d.contract?.id){
+  const txs=(d.contract.anchored||[]).slice(-8).reverse();
+  document.getElementById('contract').innerHTML=`<h2>Anchored snapshots — testnet</h2>
+  <div class="card"><div class="rows">Gap registry <b><a href="${d.contract.explorer}">${d.contract.id}</a></b><br>
+  ${txs.map(t=>`${t.code} ${t.gapPct.toFixed(3)}% <b><a href="https://stellar.expert/explorer/testnet/tx/${t.hash}">${t.hash.slice(0,12)}…</a></b>`).join('<br>')}</div></div>`;
+ }
+}).catch(e=>{document.getElementById('meta').innerHTML='<span class="pill">Snapshot unavailable — run <b>npm run snapshot</b></span>'});
+</script></body></html>
