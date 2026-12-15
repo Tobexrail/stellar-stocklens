@@ -1,0 +1,193 @@
+{
+  "checkedAt": "2026-12-15T18:06:16.358Z",
+  "contract": {
+    "id": "CCYMAO5GRWGIFVBLSLBAD3L2TZJFLZ532DEMSUATDWZ5YARKILCXZWFJ",
+    "network": "testnet",
+    "explorer": "https://stellar.expert/explorer/testnet/contract/CCYMAO5GRWGIFVBLSLBAD3L2TZJFLZ532DEMSUATDWZ5YARKILCXZWFJ",
+    "anchored": [
+      {
+        "code": "USDY",
+        "gapPct": -0.41123184819544234,
+        "hash": "a0e79beae95253aba97c5042e135e3f31e17b65345d129d4fcedc61e196e96c7",
+        "at": "2026-12-15T17:49:03.258Z"
+      },
+      {
+        "code": "TESOURO",
+        "gapPct": -0.10431456507230372,
+        "hash": "6c15eb923365c903244459a045b2c8f15a2aa13f75c776ef163522cff3856e6c",
+        "at": "2026-12-15T17:49:10.098Z"
+      },
+      {
+        "code": "CETES",
+        "gapPct": 0.09854711498547063,
+        "hash": "cd180ea9d6bafd9d0a70b44a16891d5bb1f1ca7cd11aeeabeff579f8565cf647",
+        "at": "2026-12-15T17:49:14.774Z"
+      },
+      {
+        "code": "USTRY",
+        "gapPct": 0.0006874805636805348,
+        "hash": "d43e4bc360964ca657b48dd2b141049596b41288e06ffa80d95825eb760e777e",
+        "at": "2026-12-15T17:49:19.734Z"
+      },
+      {
+        "code": "USDY",
+        "gapPct": -0.46793604420221796,
+        "hash": "51e5b1d30111a2076fd47348c42e3c1f844b0e94f584f6bd0d384ce8b09b6c48",
+        "at": "2026-12-15T18:06:28.043Z"
+      },
+      {
+        "code": "TESOURO",
+        "gapPct": -0.18231252937095835,
+        "hash": "92774b0b49bc8d7d36f3be3713fabe7c0dd07e27c3fea566c641c83dbc317d8a",
+        "at": "2026-12-15T18:06:34.757Z"
+      },
+      {
+        "code": "CETES",
+        "gapPct": 0.10069674850696228,
+        "hash": "391acefddce9b60c2c3f00f7347da2484158759f9cd601e09da0693ee03ea443",
+        "at": "2026-12-15T18:06:39.339Z"
+      },
+      {
+        "code": "USTRY",
+        "gapPct": 0.00119963051380551,
+        "hash": "0463399f15ea427e19ab8fb85b1d7f4ba7ab5458a3c414e189098ecd96cc07e0",
+        "at": "2026-12-15T18:06:43.952Z"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "code": "GILTS",
+      "issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+      "name": "Etherfuse GILTS (UK gilts)",
+      "class": "sovereign",
+      "bestBid": 0.0000187,
+      "bestAsk": null,
+      "mid": null,
+      "bidDepth": 2.9999999,
+      "askDepth": 0,
+      "sac": "CCQNEBGX5RJQGNLQ25C67DZLOSNM4NFQBANUS3ASALF2X552BSIQ6XCE",
+      "nav": 1.385334,
+      "navTs": 1797357290,
+      "decimals": 8,
+      "gapPct": null,
+      "stale": false,
+      "bookUsd": 0,
+      "tradeable": false
+    },
+    {
+      "code": "KTB",
+      "issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+      "name": "Etherfuse KTB (Korean treasuries)",
+      "class": "sovereign",
+      "bestBid": 0.0000099,
+      "bestAsk": null,
+      "mid": null,
+      "bidDepth": 2.9999999,
+      "askDepth": 0,
+      "sac": "CBAECV6UVDS6ZKPMC63MUYY4V7Q3KTHR7NLUFGVVGK7K3AQT475QTETP",
+      "nav": 0.000762,
+      "navTs": 1797353410,
+      "decimals": 8,
+      "gapPct": null,
+      "stale": false,
+      "bookUsd": 0,
+      "tradeable": false
+    },
+    {
+      "code": "EUROB",
+      "issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+      "name": "Etherfuse EUROB (EU gov bonds)",
+      "class": "sovereign",
+      "bestBid": 0.0000013,
+      "bestAsk": null,
+      "mid": null,
+      "bidDepth": 1.9999999,
+      "askDepth": 0,
+      "sac": "CCHXOH2JGL6KBO5VOHR6WD4ZQXI6CFMJ5F65XVSZ6P47Y7KVZSQIPN6J",
+      "nav": 1.11477,
+      "navTs": 1797357360,
+      "decimals": 8,
+      "gapPct": null,
+      "stale": false,
+      "bookUsd": 0,
+      "tradeable": false
+    },
+    {
+      "code": "USDY",
+      "issuer": "GAJMPX5NBOG6TQFPQGRABJEEB2YE7RFRLUKJDZAZGAD5GFX4J7TADAZ6",
+      "name": "Ondo USDY (US Treasury yield)",
+      "class": "treasury-yield",
+      "bestBid": 1.1491942,
+      "bestAsk": 1.1535651,
+      "mid": 1.15137965,
+      "bidDepth": 2657.8960738,
+      "askDepth": 520.6912693,
+      "sac": "CB3YA656OYIHU57657I5KGSBRHE5I3OZU4VFC22PYAOANFZHEWNYGAGP",
+      "nav": 1.1567927,
+      "navTs": 1797340200,
+      "decimals": 8,
+      "gapPct": -0.46793604420221796,
+      "stale": false,
+      "bookUsd": 3659.7607825929076,
+      "tradeable": true
+    },
+    {
+      "code": "TESOURO",
+      "issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+      "name": "Etherfuse TESOURO (Brazil gov)",
+      "class": "sovereign",
+      "bestBid": 0.2229719,
+      "bestAsk": 0.2230834,
+      "mid": 0.22302765,
+      "bidDepth": 5355.233484199999,
+      "askDepth": 212742.29351180003,
+      "sac": "CD6M4R2322BYCY2LNWM74PEBQAQ63SA3DUJLI3L4225U4ZVCLMSCBCIS",
+      "nav": 0.223435,
+      "navTs": 1797357790,
+      "decimals": 8,
+      "gapPct": -0.18231252937095835,
+      "stale": false,
+      "bookUsd": 48641.77891672945,
+      "tradeable": true
+    },
+    {
+      "code": "CETES",
+      "issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+      "name": "Etherfuse CETES (Mexican T-bills)",
+      "class": "sovereign",
+      "bestBid": 0.0603257,
+      "bestAsk": 0.0603557,
+      "mid": 0.0603407,
+      "bidDepth": 277822.06845,
+      "askDepth": 3846486.9135999,
+      "sac": "CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV",
+      "nav": 0.06028,
+      "navTs": 1797357170,
+      "decimals": 8,
+      "gapPct": 0.10069674850696228,
+      "stale": false,
+      "bookUsd": 248863.6909931784,
+      "tradeable": true
+    },
+    {
+      "code": "USTRY",
+      "issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+      "name": "Etherfuse USTRY (US Treasuries)",
+      "class": "sovereign",
+      "bestBid": 1.0834091,
+      "bestAsk": 1.0839509,
+      "mid": 1.08368,
+      "bidDepth": 272044.315111,
+      "askDepth": 248979.5345949,
+      "sac": "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR",
+      "nav": 1.083667,
+      "navTs": 1797340180,
+      "decimals": 8,
+      "gapPct": 0.00119963051380551,
+      "stale": false,
+      "bookUsd": 564623.1254492897,
+      "tradeable": true
+    }
+  ]
+}
