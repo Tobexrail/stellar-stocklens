@@ -1,0 +1,18 @@
+{
+  "name": "stellar-stocklens",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Stellar StockLens — RWA premium radar + Soroban gap registry (Stellar Hacks: Full Orbit)",
+  "scripts": {
+    "spike": "node scripts/spike.mjs",
+    "snapshot": "node scripts/snapshot.mjs",
+    "anchor": "node scripts/anchor.mjs"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
