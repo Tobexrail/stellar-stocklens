@@ -1,0 +1,8 @@
+.keeper-secret
+.env
+node_modules/
+target/
+contracts/gap-registry/target/
+contracts/gap-registry/test_snapshots/
+STATE.md
+*.mp4
